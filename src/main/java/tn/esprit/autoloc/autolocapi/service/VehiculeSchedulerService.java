@@ -50,7 +50,7 @@ public class VehiculeSchedulerService {
     }
 
     /**
-     * Tous les jours à 1h00 : ferme les locations terminées (TERMINEE)
+     *Tous les jours à 1h00 : ferme les locations terminées (TERMINEE)
      * et remet le véhicule à DISPONIBLE.
      */
     @Scheduled(cron = "0 0 1 * * *")
