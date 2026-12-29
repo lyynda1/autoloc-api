@@ -22,6 +22,8 @@ public class ContratMapper {
         contrat.setValide(dto.valide());
         contrat.setReservation(reservation);
         contrat.setEmploye(employe);
+        contrat.setAgence(employe != null ? employe.getAgence()
+                : reservation.getVehicule() != null ? reservation.getVehicule().getAgence() : null);
     }
 
     public ContratResponseDTO toResponse(Contrat contrat) {

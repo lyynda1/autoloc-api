@@ -61,7 +61,7 @@ public class RequeteController {
     // Keyword 3 : agences ayant un contrat au-dessus du montant fourni.
     @GetMapping("/agences/contrats/montant-superieur")
     public List<Agence> agencesAvecContratSuperieur(@RequestParam BigDecimal montant) {
-        return agenceRepo.findAvecContratSuperieurA(montant);
+        return agenceRepo.findDistinctByContrats_MontantTotalGreaterThan(montant);
     }
 
     // JPQL 4 : top 5 clients
