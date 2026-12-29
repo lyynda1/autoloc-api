@@ -9,8 +9,11 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 public interface IContratRepository extends JpaRepository<Contrat, Long> {
+
+    Optional<Contrat> findByReservation_IdReservation(Long idReservation);
 
     @Query("""
             SELECT c FROM Contrat c

@@ -1,11 +1,16 @@
 package tn.esprit.autoloc.autolocapi.service.impl;
 
 import java.util.List;
+import java.time.LocalDate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.autolocapi.domain.Maintenance;
+import tn.esprit.autoloc.autolocapi.domain.Vehicule;
+import tn.esprit.autoloc.autolocapi.dto.response.VehiculeDTO;
 import tn.esprit.autoloc.autolocapi.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.autolocapi.mapper.VehiculeMapper;
 import tn.esprit.autoloc.autolocapi.repository.IMaintenanceRepository;
+import tn.esprit.autoloc.autolocapi.repository.IVehiculeRepository;
 import tn.esprit.autoloc.autolocapi.service.IMaintenanceService;
 
 @Service
@@ -13,6 +18,8 @@ import tn.esprit.autoloc.autolocapi.service.IMaintenanceService;
 public class MaintenanceServiceImpl implements IMaintenanceService {
 
     private final IMaintenanceRepository maintenanceRepository;
+    private final IVehiculeRepository vehiculeRepository;
+    private final VehiculeMapper vehiculeMapper;
 
     @Override
     public Maintenance create(Maintenance maintenance) {
@@ -57,5 +64,17 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
             throw new ResourceNotFoundException("Maintenance", id);
         }
         maintenanceRepository.deleteById(id);
+    }
+
+    @Override
+    public VehiculeDTO affecterMaintenanceAvehicule(String description, String immatriculation) {
+        Vehicule vehicule = vehiculeRepository.findByImmatriculation(immatriculation)
+                .orElseThrow(() -> new ResourceNotFoundException("Véhicule introuvable : " + immatriculation));
+        Maintenance maintenance = new Maintenance();
+        maintenance.setDescription(description);
+        maintenance.setDateDebut(LocalDate.now());
+        maintenance.setVehicule(vehicule);
+        maintenanceRepository.save(maintenance);
+        return vehiculeMapper.toDto(vehicule);
     }
 }

@@ -8,11 +8,14 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.format.annotation.DateTimeFormat;
 import tn.esprit.autoloc.autolocapi.dto.request.ContratRequestDTO;
+import tn.esprit.autoloc.autolocapi.dto.response.ContratDTO;
 import tn.esprit.autoloc.autolocapi.dto.response.ContratResponseDTO;
 import tn.esprit.autoloc.autolocapi.service.IContratService;
 
 import java.util.List;
+import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/contrats")
@@ -62,5 +65,14 @@ public class ContratController {
     @ApiResponse(responseCode = "404", description = "Contrat introuvable")
     public void deleteById(@PathVariable Long id) {
         contratService.deleteContrat(id);
+    }
+
+    @PostMapping("/affecter-reservation")
+    @Operation(summary = "Créer et affecter un contrat à la réservation correspondant aux dates")
+    public ContratDTO affecterAReservation(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateSignature,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return contratService.affecterContratAReservation(dateSignature, dateDebut, dateFin);
     }
 }
