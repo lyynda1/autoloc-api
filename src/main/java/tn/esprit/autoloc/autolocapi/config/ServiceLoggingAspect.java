@@ -7,6 +7,7 @@ import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Pointcut;
 import org.aspectj.lang.annotation.Before;
 import org.springframework.stereotype.Component;
 
@@ -16,12 +17,16 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class ServiceLoggingAspect {
 
-    @Before("execution(* tn.esprit.autoloc.autolocapi.service.impl..*(..))")
+    @Pointcut("execution(* tn.esprit.autoloc.autolocapi.service.impl..*(..)) || within(tn.esprit.autoloc.autolocapi.web.controller.AbstractCrudController+)")
+    public void loggedApplicationOperation() {
+    }
+
+    @Before("loggedApplicationOperation()")
     public void logBefore(org.aspectj.lang.JoinPoint joinPoint) {
         log.info("[BEFORE] {} args={}", joinPoint.getSignature().toShortString(), joinPoint.getArgs());
     }
 
-    @Around("execution(* tn.esprit.autoloc.autolocapi.service.impl..*(..))")
+    @Around("loggedApplicationOperation()")
     public Object logAround(ProceedingJoinPoint joinPoint) throws Throwable {
         long start = System.nanoTime();
         try {
@@ -35,17 +40,17 @@ public class ServiceLoggingAspect {
         }
     }
 
-    @AfterReturning(pointcut = "execution(* tn.esprit.autoloc.autolocapi.service.impl..*(..))", returning = "result")
+    @AfterReturning(pointcut = "loggedApplicationOperation()", returning = "result")
     public void logAfterReturning(org.aspectj.lang.JoinPoint joinPoint, Object result) {
         log.info("[AFTER_RETURNING] {} result={}", joinPoint.getSignature().toShortString(), result);
     }
 
-    @AfterThrowing(pointcut = "execution(* tn.esprit.autoloc.autolocapi.service.impl..*(..))", throwing = "exception")
+    @AfterThrowing(pointcut = "loggedApplicationOperation()", throwing = "exception")
     public void logAfterThrowing(org.aspectj.lang.JoinPoint joinPoint, Throwable exception) {
         log.error("[AFTER_THROWING] {} exception={}", joinPoint.getSignature().toShortString(), exception.toString());
     }
 
-    @After("execution(* tn.esprit.autoloc.autolocapi.service.impl..*(..))")
+    @After("loggedApplicationOperation()")
     public void logAfter(org.aspectj.lang.JoinPoint joinPoint) {
         log.info("[AFTER] {} finished", joinPoint.getSignature().toShortString());
     }

@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.autolocapi.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -28,6 +29,7 @@ public class Employe {
     @JoinColumn(name = "id_agence")
     private Agence agence;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "employe")
     private List<Contrat> contrats;
 }

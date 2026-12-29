@@ -31,7 +31,7 @@ public class RequeteController {
     }
 
     // Keyword 2 : réservations filtrées par client, véhicule et intervalle de dateFin
-    @GetMapping("/reservations")
+    @GetMapping("/reservations/recherche")
     public List<Reservation> reservations(
             @RequestParam Long idClient,
             @RequestParam Long idVehicule,
