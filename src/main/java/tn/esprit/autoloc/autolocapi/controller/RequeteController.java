@@ -9,6 +9,7 @@ import tn.esprit.autoloc.autolocapi.dto.*;
 import tn.esprit.autoloc.autolocapi.repository.*;
 
 import java.time.LocalDate;
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -20,6 +21,7 @@ public class RequeteController {
     private final ReservationRepo reservationRepo;
     private final VehiculeRepo vehiculeRepo;
     private final ClientRepo clientRepo;
+    private final AgenceRepo agenceRepo;
 
     // Keyword 1 : contrats d'un client par nom et prénom
     @GetMapping("/contrats/client")
@@ -44,7 +46,7 @@ public class RequeteController {
     @GetMapping("/vehicules/disponibles")
     public List<Vehicule> disponibles(
             @RequestParam String ville,
-            @RequestParam String categorie,
+            @RequestParam CategorieVehicule categorie,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
         return vehiculeRepo.findDisponibles(ville, categorie, debut, fin);
@@ -54,6 +56,12 @@ public class RequeteController {
     @GetMapping("/agences/chiffre-affaires")
     public List<CaAgenceDto> chiffreAffaires() {
         return contratRepo.chiffreAffairesParAgence();
+    }
+
+    // Keyword 3 : agences ayant un contrat au-dessus du montant fourni.
+    @GetMapping("/agences/contrats/montant-superieur")
+    public List<Agence> agencesAvecContratSuperieur(@RequestParam BigDecimal montant) {
+        return agenceRepo.findAvecContratSuperieurA(montant);
     }
 
     // JPQL 4 : top 5 clients

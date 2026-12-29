@@ -21,7 +21,7 @@ public interface ContratRepo extends JpaRepository<Contrat, Long> {
     @Query("""
         SELECT a.idAgence AS idAgence,
                a.nom AS nom,
-               CAST(COALESCE(SUM(c.montantTotal), 0) AS double) AS chiffreAffaires
+               COALESCE(SUM(c.montantTotal), 0) AS chiffreAffaires
         FROM Contrat c JOIN c.agence a
         GROUP BY a.idAgence, a.nom
         """)
